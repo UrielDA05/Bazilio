@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bazilio — Compositor Web (Actividad 3)</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="contenedor">
+    <header>
+      <h1>Bazilio — Compositor Web</h1>
+      <span>Rollo de piano, 88 teclas, Web Audio y descargas (.mid / .ly)</span>
+    </header>
+
+    <section class="card">
+      <div class="barra">
+        <div class="campo">
+          <label for="selector-ejemplos">Ejemplos (ejemplos/*.bzl)</label>
+          <select id="selector-ejemplos">
+            <option value="">-- Selecciona un ejemplo --</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="entrada">Entrada estándar (opcional para &lt;?&gt;)</label>
+          <input type="text" id="entrada" placeholder="Ej. 4">
+        </div>
+        <div class="botones">
+          <button class="primario" id="btn-ejecutar" onclick="ejecutarPrograma()">Ejecutar</button>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="codigo">Código Bazilio</label>
+        <textarea id="codigo" rows="9">Main |:
+  tempo 112
+  canal 1
+  clave "sol"
+  instrumento "piano"
+  (:) {C4 D4 E4 G4}
+:|</textarea>
+      </div>
+
+      <div id="estado" class="estado">Listo. Presiona Ejecutar para compilar y visualizar las notas.</div>
+    </section>
+
+    <section class="card">
+      <div class="barra" style="justify-content: space-between; align-items: center;">
+        <div>
+          <h2 style="margin: 0 0 0.25rem 0; font-size: 1.1rem;">Rollo de piano y teclado de 88 teclas</h2>
+          <div id="leyenda-canales" class="leyenda"></div>
+        </div>
+        <div class="botones">
+          <button class="verde" id="btn-reproducir" onclick="reproducir()">Reproducir</button>
+          <button class="peligro" id="btn-detener" onclick="detener()">Detener</button>
+          <button class="secundario" id="btn-dl-mid" onclick="descargarMidi()">Descargar .mid</button>
+          <button class="secundario" id="btn-dl-ly" onclick="descargarLy()">Descargar .ly</button>
+        </div>
+      </div>
+
+      <div class="scroll-x" style="margin-bottom: 0.75rem;">
+        <svg id="rollo" width="800" height="240" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+
+      <div class="scroll-x">
+        <div id="teclado" class="teclado"></div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <label>Salida de texto (&lt;w&gt;)</label>
+        <pre id="salida-texto"></pre>
+      </div>
+      <div class="card">
+        <label>Partitura LilyPond (.ly)</label>
+        <pre id="texto-ly"></pre>
+      </div>
+    </section>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
